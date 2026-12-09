@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Checkbox } from './Checkbox';
 import { AddTask } from './AddTask';
+import { TaskCounter } from './TaskCounter';
 import { useTasks } from '../hooks';
 import { collatedTasks } from '../constants';
 import { getTitle, getCollatedTitle, collatedTasksExist } from '../helpers';
@@ -32,7 +33,10 @@ export const Tasks = () => {
 
   return (
     <div className="tasks" data-testid="tasks">
-      <h2 data-testid="project-name">{projectName}</h2>
+      <h2 data-testid="project-name">
+        {projectName}
+        <TaskCounter count={tasks.length} />
+      </h2>
 
       <ul className="tasks__list">
         {tasks.map((task) => (

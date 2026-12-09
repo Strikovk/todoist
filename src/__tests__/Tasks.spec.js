@@ -72,7 +72,8 @@ describe('<Tasks />', () => {
 
     const { queryByTestId } = render(<Tasks />);
     expect(queryByTestId('tasks')).toBeTruthy();
-    expect(queryByTestId('project-name').textContent).toBe('Inbox');
+    expect(queryByTestId('project-name').textContent).toContain('Inbox');
+    expect(queryByTestId('task-counter')).toBeTruthy();
   });
 
   it('renders a task with a project title', () => {
