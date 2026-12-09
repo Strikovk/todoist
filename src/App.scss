@@ -18,7 +18,7 @@ body {
   padding: 0;
   line-height: 1;
   font-family: 'Roboto', sans-serif;
-  color: #202020;
+  color: #1a1a1a;
   background-color: #fafafa;
   font-smooth: always;
   -webkit-font-smoothing: antialiased;
@@ -353,7 +353,7 @@ header {
     cursor: pointer;
 
     span {
-      color: #0000008a;
+      color: #0000007a;
       margin-right: 10px;
 
       svg.hidden-projects {
@@ -364,7 +364,7 @@ header {
 
     h2 {
       margin: 0;
-      color: #333;
+      color: #2d2d2d;
       font-size: 15px;
       font-weight: bold;
       padding-bottom: 20px;
@@ -374,7 +374,7 @@ header {
   &__generic {
     li {
       list-style-type: none;
-      color: #333;
+      color: #2d2d2d;
       display: -webkit-box;
       display: -ms-flexbox;
       display: flex;
@@ -403,7 +403,7 @@ header {
           svg {
             width: 18px;
             height: 18px;
-            color: #555;
+            color: #4a4a4a;
           }
         }
       }
@@ -497,7 +497,7 @@ header {
     display: -ms-flexbox;
     display: flex;
     line-height: 18px;
-    color: #333;
+    color: #2d2d2d;
     padding-top: 10px;
     padding-bottom: 10px;
     font-size: 14px;
@@ -632,7 +632,7 @@ header {
 
 .add-task__text, .add-project__text {
   display: inline-block;
-  color: #545454;
+  color: #4a4a4a;
   font-size: 14px;
   margin-left: 15px;
 }
