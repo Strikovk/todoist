@@ -3,11 +3,14 @@ import { FaTrashAlt } from 'react-icons/fa';
 import PropTypes from 'prop-types';
 import { useProjectsValue, useSelectedProjectValue } from '../context';
 import { firebase } from '../firebase';
+import { useTasks } from '../hooks';
+import { TaskCounter } from './TaskCounter';
 
 export const IndividualProject = ({ project }) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const { projects, setProjects } = useProjectsValue();
   const { setSelectedProject } = useSelectedProjectValue();
+  const { tasks } = useTasks(project.projectId);
 
   const deleteProject = (docId) => {
     firebase
@@ -25,6 +28,7 @@ export const IndividualProject = ({ project }) => {
     <>
       <span className="sidebar__dot">•</span>
       <span className="sidebar__project-name">{project.name}</span>
+      <TaskCounter count={tasks.length} />
       <span
         className="sidebar__project-delete"
         data-testid="delete-project"
