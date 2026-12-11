@@ -8,11 +8,16 @@ import {
 import { Projects } from '../Projects';
 import { useSelectedProjectValue } from '../../context';
 import { AddProject } from '../AddProject';
+import { TaskCounter } from '../TaskCounter';
+import { useTasks } from '../../hooks';
 
 export const Sidebar = () => {
   const { setSelectedProject } = useSelectedProjectValue();
   const [active, setActive] = useState('inbox');
   const [showProjects, setShowProjects] = useState(true);
+  const { tasks: inboxTasks } = useTasks('INBOX');
+  const { tasks: todayTasks } = useTasks('TODAY');
+  const { tasks: next7Tasks } = useTasks('NEXT_7');
 
   return (
     <div className="sidebar" data-testid="sidebar">
@@ -41,6 +46,7 @@ export const Sidebar = () => {
               <FaInbox />
             </span>
             <span>Inbox</span>
+            <TaskCounter count={inboxTasks.length} />
           </div>
         </li>
         <li
@@ -67,6 +73,7 @@ export const Sidebar = () => {
               <FaRegCalendar />
             </span>
             <span>Today</span>
+            <TaskCounter count={todayTasks.length} />
           </div>
         </li>
         <li
@@ -93,6 +100,7 @@ export const Sidebar = () => {
               <FaRegCalendarAlt />
             </span>
             <span>Next 7 days</span>
+            <TaskCounter count={next7Tasks.length} />
           </div>
         </li>
       </ul>
