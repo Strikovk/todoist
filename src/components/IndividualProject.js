@@ -47,14 +47,23 @@ export const IndividualProject = ({ project }) => {
               <p>Are you sure you want to delete this project?</p>
               <button
                 type="button"
-                onClick={() => deleteProject(project.docId)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  deleteProject(project.docId);
+                }}
               >
                 Delete
               </button>
               <span
-                onClick={() => setShowConfirm(!showConfirm)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowConfirm(false);
+                }}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') setShowConfirm(!showConfirm);
+                  if (e.key === 'Enter') {
+                    e.stopPropagation();
+                    setShowConfirm(false);
+                  }
                 }}
                 tabIndex={0}
                 role="button"

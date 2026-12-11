@@ -36,6 +36,13 @@ jest.mock('../context', () => ({
   })),
 }));
 
+jest.mock('../hooks', () => ({
+  useTasks: jest.fn(() => ({
+    tasks: [],
+    archivedTasks: [],
+  })),
+}));
+
 describe('<IndividualProject />', () => {
   const project = {
     name: '🙌 THE OFFICE',
